@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Zombies</title>
+  <link rel="stylesheet" href="style.css" />
+    <script>
+    const im = document.createElement('script');
+    im.type = 'importmap';
+    im.textContent = JSON.stringify({
+            imports: {
+        'three': 'https://cdn.jsdelivr.net' + '/npm/three@0.160.0/build/three.module.js',
+        'three/addons/': 'https://cdn.jsdelivr.net' + '/npm/three@0.160.0/examples/jsm/'
+      }
+    });
+    document.currentScript.after(im);
+  </script>
+</head>
+<body>
+  <div id="crosshair">
+    <div class="ch-line top"></div>
+    <div class="ch-line bottom"></div>
+    <div class="ch-line left"></div>
+    <div class="ch-line right"></div>
+    <div class="ch-dot"></div>
+  </div>
+
+  <div id="arcade-hud">
+    <div class="arcade-stat"><span class="label">ROUND</span><span id="round-val" class="value">0</span></div>
+    <div class="arcade-stat score-stat"><span class="label">SCORE</span><span id="score-val" class="value">0</span></div>
+    <div class="arcade-stat"><span class="label">KILLS</span><span id="kills-val" class="value">0</span></div>
+  </div>
+  <div id="arcade-state">GET READY</div>
+  <div id="arcade-toast"></div>
+  <div id="music-controls">
+    <span>LOBBY MUSIC</span>
+    <input id="lobby-volume" type="range" min="0" max="100" step="1" value="100" aria-label="Lobby music volume" />
+    <button id="lobby-mute" type="button">MUTE</button>
+    <small>M toggles</small>
+  </div>
+  <div id="upgrade-shop">
+    <strong>ROUND BREAK · WEAPON UPGRADES</strong>
+    <span id="upgrade-levels"></span>
+    <span id="upgrade-prices"></span>
+    <span>Press T to close</span>
+  </div>
+
+  <div id="hud">
+    <div class="hud-box">
+      <span class="label">HEALTH</span>
+      <span id="hp-val" class="value">100</span>
+    </div>
+    <div class="hud-box">
+      <span class="label">AMMO</span>
+      <span id="ammo-val" class="value">30 / 120</span>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <h1>HOTEL ZOMBIES</h1>
+    <p>WASD: Move &nbsp;|&nbsp; Shift: Sprint &nbsp;|&nbsp; Space: Jump &nbsp;|&nbsp; Click: Shoot &nbsp;|&nbsp; R: Reload &nbsp;|&nbsp; T: Upgrade between rounds</p>
+    <div class="sens-row">
+      <label for="sens">Mouse Sensitivity:</label>
+      <input type="range" id="sens" min="0.2" max="3.0" step="0.1" value="1.0" />
+      <span id="sens-val">1.0</span>
+    </div>
+    <button id="play-btn">ENTER HOTEL</button>
+  </div>
+
+  <script type="module" src="js/main.js?v=6"></script>
+</body>
+</html>
